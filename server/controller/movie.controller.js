@@ -1,4 +1,3 @@
-// In-memory array acting as our database
 export let movies = [
     {
         id: "1",
@@ -77,11 +76,10 @@ export const updateMovie = (req, res) => {
             return res.status(404).json({ message: "Movie not found" });
         }
 
-        // Update only updated fields, keep original ones if not supplied
         movies[index] = {
             ...movies[index],
             ...req.body,
-            id: movies[index].id // Ensure ID remains immutable
+            id: movies[index].id
         };
 
         res.status(200).json(movies[index]);
