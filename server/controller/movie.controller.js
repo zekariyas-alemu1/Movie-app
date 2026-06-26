@@ -29,3 +29,32 @@ export let movies = [
         trailer_url: "https://youtube.com/example"
     }
 ];
+export const createMovie = (req, res) => {
+    try {
+        const { title, description, genre, release_year, duration, rating, director } = req.body;
+
+        if (!title || !description || !genre || !release_year || !duration || !director) {
+            return res.status(400).json({ message: "Missing required fields" });
+        }
+
+        const newMovie = {
+            id: Date.now().toString(), // Mock database ID
+            title,
+            description,
+            genre: Array.isArray(genre) ? genre : [genre],
+            release_year: Number(release_year),
+            duration: Number(duration),
+            rating: rating ? Number(rating) : 0,
+            language: req.body.language || "English",
+            director,
+            cast: req.body.cast || [],
+            poster_image: req.body.poster_image || "",
+            trailer_url: req.body.trailer_url || ""
+        };
+
+        movies.push(newMovie);
+        res.status(201).json(newMovie);
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+};
